@@ -1,6 +1,6 @@
 # Nizar & Nazeera: housewarming invitation
 
-Thursday, 31 December 2026, feast from 11:00 AM, Indira Nagar, Palakkad.
+Thursday, 31 December 2026, feast from 11:00 AM, B8 Nesla 2.0, Nila Nagar, Malampuzha Road, Olavakode, Palakkad.
 
 - **Map link and music:** edit `public/js/config.js`.
 - **Deploy:** in Vercel, choose Add New → Project, import this repository and click Deploy. `vercel.json` holds the settings.

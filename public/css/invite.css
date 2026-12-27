@@ -39,12 +39,26 @@ h1{font-size:clamp(52px,9.4vw,124px);line-height:1;outline:0}
 h1 span{color:var(--bronze)}
 .with{font-style:italic;margin-top:clamp(20px,3svh,30px)}
 .child{font-family:var(--display);font-size:clamp(30px,4vw,46px);line-height:1.2;color:var(--bronze)}
+.home{font-family:var(--display);font-size:clamp(34px,4.6vw,54px);line-height:1.2;margin-top:4px}
 .request{margin-top:clamp(20px,3svh,30px);font-size:clamp(19px,2vw,24px)}
-.house{display:block;width:min(960px,100%);flex-shrink:0;fill:none;stroke:var(--bronze);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.house .thin{stroke-width:.65}
-.house .fill{fill:var(--paper)}
+.house{display:block;width:min(920px,100%);flex-shrink:0;fill:none;stroke:#5f4129;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+.house .thin{stroke-width:1.2}
+.house .strong{stroke-width:4.5}
+.house .white{fill:#fbfaf6}
+.house .grey{fill:#c4cac8}
+.house .dark{fill:#77868a}
+.house .ink{fill:var(--ink);stroke:var(--ink)}
+.house .fascia{fill:#44697a}
+.house .tile{fill:#cf8263}
+.house .terra{fill:#d68f70}
+.house .teak{fill:#a86d42}
+.house .rail{stroke:#a86d42;stroke-width:6}
+.house .handle{stroke:var(--ink);stroke-width:6}
+.house .glass{fill:rgba(190,217,217,.45)}
+.house .trunk{fill:#d9c7a6}
+.house .green{fill:#a9bda4;stroke:#4c6a57}
+.house .leafy{stroke:#4c6a57}
 .house .glow{fill:#f3d79d}
-.house .door{fill:var(--ink)}
 .closed .house path{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
 .house.draw path{stroke-dasharray:1;animation:draw 2.2s ease-in-out calc(.7s + var(--d)) both}
 .house.draw .glow{animation:draw 2.2s ease-in-out calc(.7s + var(--d)) both,light 1.4s ease 3.6s both}
@@ -56,7 +70,8 @@ h1 span{color:var(--bronze)}
 .date{display:flex;align-items:center;gap:20px;font-family:var(--display)}
 .day{font-size:clamp(150px,21vw,270px);line-height:.8;letter-spacing:-.04em}
 .rest{display:grid;font-size:clamp(25px,3vw,38px);line-height:1.3;color:var(--bronze)}
-.where p{font-size:24px;margin-top:8px}
+.where p{font-size:22px;line-height:1.4;margin-top:6px}
+.where .venue{font:400 32px/1.2 var(--display);color:var(--bronze);margin-top:12px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;font:500 19px/1.2 var(--text);color:var(--ink);background:none;border:1px solid var(--ink);border-radius:2px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .btn.solid{background:var(--ink);color:var(--paper)}
@@ -104,7 +119,8 @@ dialog::backdrop{background:rgba(9,20,24,.72)}
   .details{grid-template-columns:auto;justify-items:center;text-align:center}
   .rest{text-align:left}
   .actions{justify-content:center}
-  .invite br{display:none}
+  .invite br,.where br{display:none}
+  .where p{text-wrap:balance}
   h1 span{display:block;font-size:.62em;line-height:1.05}
   h1{font-size:clamp(56px,18vw,92px);line-height:.98}
   .request{max-width:19em;margin-inline:auto;text-wrap:balance}
