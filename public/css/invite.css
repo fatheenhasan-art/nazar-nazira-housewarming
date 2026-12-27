@@ -85,6 +85,7 @@ h1 span{color:var(--bronze)}
 .grid div+div{border-left:1px solid rgba(211,180,138,.4)}
 .grid b{display:block;font:400 clamp(42px,9vw,96px)/1 var(--display);font-variant-numeric:tabular-nums}
 .grid span{display:block;margin-top:8px;font-size:clamp(16px,2vw,20px)}
+#cd-zone{margin-top:30px;color:var(--brass)}
 #cd-done{margin-top:16px;font-size:24px}
 
 /* Wishes */

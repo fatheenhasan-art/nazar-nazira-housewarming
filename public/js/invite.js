@@ -16,7 +16,7 @@
 
   if (cfg.mapUrl) { $('directions').href = cfg.mapUrl; $('directions').hidden = false; }
 
-  // Countdown, in Kerala time wherever the guest is
+  // Countdown, to 11:00 AM Indian time (UTC+5:30) wherever the guest is
   const start = Date.parse('2026-12-31T11:00:00+05:30');
   const dayEnd = Date.parse('2027-01-01T00:00:00+05:30');
   const pad = (n) => String(n).padStart(2, '0');
@@ -25,6 +25,7 @@
     const now = Date.now();
     if (now >= start) {
       $('cd-grid').hidden = true;
+      $('cd-zone').hidden = true;
       $('cd-done').hidden = false;
       const over = now >= dayEnd;
       $('cd-title').textContent = over ? 'Thank you' : 'Welcome';
