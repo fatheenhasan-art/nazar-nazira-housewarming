@@ -1,5 +1,5 @@
 {
-  "name": "nazar-nazira-housewarming",
+  "name": "nizar-nazeera-housewarming",
   "private": true,
   "type": "module",
   "scripts": { "build": "node build.mjs" }

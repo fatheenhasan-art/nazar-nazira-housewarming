@@ -2,14 +2,19 @@
   const $ = (id) => document.getElementById(id);
   const cfg = window.INVITE || {};
 
-  // Optional links: shown only once filled in config.js
+  // The doors open onto the invitation
+  const root = document.documentElement;
+  const house = document.querySelector('.house');
+  $('main').inert = true;
+  $('open').addEventListener('click', () => {
+    root.classList.replace('closed', 'opening');
+    $('main').inert = false;
+    $('names').focus({ preventScroll: true });
+    house.classList.add('draw');
+    setTimeout(() => { $('cover').remove(); root.classList.remove('opening'); }, 2000);
+  }, { once: true });
+
   if (cfg.mapUrl) { $('directions').href = cfg.mapUrl; $('directions').hidden = false; }
-  const phone = String(cfg.whatsapp || '').replace(/\D/g, '');
-  if (phone) {
-    const text = 'Assalamu alaikum! Thank you for the housewarming invitation on 31 December. We will be there, in sha Allah. Number of guests: ';
-    $('rsvp').href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-    $('rsvp').hidden = false;
-  }
 
   // Countdown, in Kerala time wherever the guest is
   const start = Date.parse('2026-12-31T11:00:00+05:30');
@@ -22,10 +27,10 @@
       $('cd-grid').hidden = true;
       $('cd-done').hidden = false;
       const over = now >= dayEnd;
-      $('cd-title').textContent = over ? 'Thank You' : 'Welcome!';
+      $('cd-title').textContent = over ? 'Thank you' : 'Welcome';
       $('cd-done').textContent = over
-        ? 'Thank you for your prayers and for sharing our joy.'
-        : 'Our doors are open and the feast has begun. Come on in!';
+        ? 'It was a joy to have you with us.'
+        : 'Our doors are open. Please come in.';
       if (over) clearInterval(timer);
       return;
     }
@@ -41,12 +46,6 @@
   $('save-date').addEventListener('click', () => $('cal').showModal());
   $('cal').addEventListener('click', (e) => { if (e.target === $('cal')) $('cal').close(); });
 
-  // The lights come on in the house when guests reach it
-  const house = document.querySelector('.house');
-  new IntersectionObserver((entries, io) => {
-    if (entries[0].isIntersecting) { house.classList.add('lit'); io.disconnect(); }
-  }, { threshold: 0.6 }).observe(house);
-
   if (cfg.music) {
     const btn = $('music');
     const audio = new Audio();
@@ -54,8 +53,7 @@
     audio.loop = true;
     audio.src = cfg.music;
     const show = () => {
-      btn.setAttribute('aria-pressed', String(!audio.paused));
-      btn.querySelector('span').textContent = audio.paused ? 'Play Music' : 'Stop Music';
+      btn.setAttribute('aria-label', audio.paused ? 'Play music' : 'Stop music');
     };
     audio.addEventListener('play', show);
     audio.addEventListener('pause', show);
@@ -70,12 +68,12 @@
     const f = document.createElement('footer');
     p.textContent = message;
     p.dir = 'auto';
-    f.textContent = `— ${name}`;
+    f.textContent = name;
     el.append(p, f);
     return el;
   };
   fetch('/api/wishes').then((r) => (r.ok ? r.json() : Promise.reject())).then(({ wishes }) => {
-    $('w-track').append(...wishes.map(card));
+    $('w-wall').append(...wishes.map(card));
     $('w-wall').hidden = !wishes.length;
     $('wishes').hidden = false;
   }).catch(() => {});
@@ -100,11 +98,11 @@
       });
       const out = await r.json();
       if (!r.ok) throw new Error(out.error);
-      if (out.wish) $('w-track').prepend(card(out.wish));
+      if (out.wish) $('w-wall').prepend(card(out.wish));
       $('w-wall').hidden = false;
-      $('w-track').scrollTo({ left: 0 });
+      $('w-wall').scrollTo({ top: 0 });
       form.reset();
-      status.textContent = 'Thank you for your lovely wish!';
+      status.textContent = 'Thank you for your kind wishes.';
     } catch (err) {
       status.textContent = err.message || 'Could not send. Please try again.';
     } finally {
