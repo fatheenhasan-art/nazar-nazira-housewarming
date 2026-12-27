@@ -5,5 +5,5 @@ Thursday, 31 December 2026, feast from 11:00 AM, B8 Nesla 2.0, Nila Nagar, Malam
 - **Map link and music:** edit `public/js/config.js`.
 - **Deploy:** in Vercel, choose Add New → Project, import this repository and click Deploy. `vercel.json` holds the settings.
 - **Guest wishes:** in the Vercel project, open Storage, add Upstash for Redis, connect it to the project, then redeploy. The section stays hidden until this is done. To remove a wish, edit the `housewarming:wishes` list in the Upstash console.
-- **Music:** an original instrumental made for this invitation. Replace `public/audio/welcome-home.mp3` to change it.
+- **Music:** a bamboo flute instrumental generated for this invitation with ElevenLabs. Replace `public/audio/flute.mp3` to change it.
 - **Fonts:** Italiana, EB Garamond and Amiri, all under the SIL Open Font License.
