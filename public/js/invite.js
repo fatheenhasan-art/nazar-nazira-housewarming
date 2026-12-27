@@ -36,7 +36,9 @@
       return;
     }
     const s = Math.floor((start - now) / 1000);
-    $('cd-d').textContent = Math.floor(s / 86400);
+    const days = Math.floor(s / 86400);
+    $('cd-d').textContent = days;
+    $('cd-dl').textContent = days === 1 ? 'day' : 'days';
     $('cd-h').textContent = pad(Math.floor(s / 3600) % 24);
     $('cd-m').textContent = pad(Math.floor(s / 60) % 60);
     $('cd-s').textContent = pad(s % 60);
