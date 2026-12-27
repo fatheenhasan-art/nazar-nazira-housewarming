@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel may put a custom prefix before these names, so match on the ending.
+const urlName = Object.keys(process.env).find((k) => /(KV_REST_API_URL|REDIS_REST_URL)$/.test(k) && process.env[k]);
+const URL_ = urlName && process.env[urlName];
+const TOKEN = urlName && process.env[urlName.replace(/URL$/, 'TOKEN')];
 const KEY = 'housewarming:wishes';
 const MAX_PER_HOUR = 5;
 
