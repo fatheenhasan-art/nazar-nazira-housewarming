@@ -6,4 +6,4 @@ Thursday, 31 December 2026, between 11 AM and 2 PM, B8 Nesla 2.0, Nila Nagar, Ma
 - **Deploy:** in Vercel, choose Add New → Project, import this repository and click Deploy. `vercel.json` holds the settings.
 - **Guest wishes:** in the Vercel project, open Storage, add Upstash for Redis, connect it to the project, then redeploy. The section stays hidden until this is done. To remove a wish, edit the `housewarming:wishes` list in the Upstash console.
 - **Music:** a bamboo flute instrumental generated for this invitation with ElevenLabs. Replace `public/audio/flute.mp3` to change it.
-- **Fonts:** Italiana, EB Garamond and Amiri, all under the SIL Open Font License.
+- **Fonts:** Bodoni Moda, Italiana, EB Garamond and Amiri, all under the SIL Open Font License.
