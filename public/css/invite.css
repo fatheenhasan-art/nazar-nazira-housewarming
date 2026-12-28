@@ -71,6 +71,7 @@ h1 i{font:italic 400 .55em var(--text);color:var(--bronze)}
 .rest{display:grid;font-size:clamp(25px,3vw,38px);line-height:1.3;color:var(--bronze)}
 .where p{font-size:22px;line-height:1.4;margin-top:6px}
 .where .venue{font:400 32px/1.2 var(--display);color:var(--bronze);margin-top:12px}
+.address span{white-space:nowrap}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;font:500 19px/1.2 var(--text);color:var(--ink);background:none;border:1px solid var(--ink);border-radius:2px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .btn.solid{background:var(--ink);color:var(--paper)}
@@ -120,7 +121,7 @@ dialog::backdrop{background:rgba(9,20,24,.72)}
   .rest{text-align:left}
   .actions{justify-content:center}
   .invite br,.where br{display:none}
-  .where p{text-wrap:balance}
+  .address span{display:block}
   .request{max-width:19em;margin-inline:auto;text-wrap:balance}
 }
 @media (prefers-reduced-motion:reduce){
