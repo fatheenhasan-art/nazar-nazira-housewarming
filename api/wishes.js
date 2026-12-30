@@ -5,7 +5,7 @@ const urlName = Object.keys(process.env).find((k) => /(KV_REST_API_URL|REDIS_RES
 const URL_ = urlName && process.env[urlName];
 const TOKEN = urlName && process.env[urlName.replace(/URL$/, 'TOKEN')];
 // Each invitation keeps its own list of wishes
-const KEYS = { housewarming: 'housewarming:wishes', reception: 'reception:wishes' };
+const KEYS = { housewarming: 'housewarming:wishes', reception: 'reception:wishes', sunday: 'sunday:wishes' };
 const MAX_PER_HOUR = 5;
 
 async function redis(...command) {

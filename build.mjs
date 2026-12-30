@@ -4,7 +4,7 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = host ? `https://${host}` : 'http://localhost:3000';
 await rm('dist', { recursive: true, force: true });
 await cp('public', 'dist', { recursive: true });
-for (const page of ['dist/index.html', 'dist/reception/index.html']) {
+for (const page of ['dist/index.html', 'dist/reception/index.html', 'dist/sunday/index.html']) {
   const html = await readFile(page, 'utf8');
   await writeFile(page, html.replaceAll('__SITE_URL__', site));
 }
