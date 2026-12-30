@@ -1,0 +1,79 @@
+/* Reception invitation: loads after invite.css and changes its palette, opening and landing page */
+:root{--ink:#35152a;--ink-2:#4a1f3a;--paper:#f8eeea;--bronze:#9a4527;--brass:#f2c6a8;--display:var(--name)}
+html{background:var(--ink)}
+h2,h3{font-family:var(--name);font-weight:700;font-style:italic}
+.btn.solid:hover{background:#602a4c}
+.btn:not(.solid):hover{background:#f0dbd3}
+.wishes h2,.closing .look,dialog h2{font-weight:700;font-style:italic}
+
+/* Opening: a sealed envelope */
+.js #cover{align-items:center;justify-content:center;gap:clamp(26px,6svh,60px);padding:24px;background:radial-gradient(ellipse at 50% 45%,#562543,#35152a 70%)}
+.bismillah{font:400 clamp(25px,7vw,44px)/1.8 Amiri,serif;color:var(--brass)}
+#open{position:static;display:grid;justify-items:center;gap:30px;padding:0;background:none;box-shadow:none;min-height:0;color:var(--brass);font:500 21px var(--text)}
+.env{position:relative;display:block;width:min(540px,88vw,78svh);aspect-ratio:1.42;perspective:1400px;background:#d9b5a5;border-radius:4px;box-shadow:0 26px 50px rgba(15,3,11,.5)}
+.env>*{position:absolute}
+.card{inset:5% 5% 8%;z-index:1;display:grid;align-content:start;justify-items:center;padding-top:9%;background:#fffaf6;color:var(--ink);font-size:clamp(17px,3.6vw,22px);box-shadow:0 2px 8px rgba(53,21,42,.3)}
+.card b{font:italic 700 clamp(34px,8.6vw,54px)/1.15 var(--name)}
+.pocket{inset:0;z-index:2}
+.pocket::before,.pocket::after{content:'';position:absolute;inset:0;border-radius:4px}
+.pocket::before{background:#e6c5b6;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.pocket::after{background:linear-gradient(#f3dccf,#ecd0c2);clip-path:polygon(0 100%,50% 53%,100% 100%)}
+.flap{inset:0 0 38%;z-index:3;transform-origin:top;transform-style:preserve-3d}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;background:linear-gradient(#f5ded3,#edd0c2)}
+.flap i+i{transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%);background:url(../art/tiles.svg)}
+.flap::before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:rgba(53,21,42,.28);transform:translate3d(0,5px,-1px)}
+.seal{z-index:4;width:21%;left:39.5%;top:47%;fill:none;stroke:#f7d9c4;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.seal .wax{fill:#a63d2b;stroke:#8a2f20;stroke-width:1.5}
+.seal circle{stroke:#7f2a1c;stroke-width:2}
+#open:hover .seal{scale:1.05}
+.seal{transition:scale .25s}
+.opening .seal{animation:unseal .4s ease-in both}
+.opening .flap{animation:lift .85s cubic-bezier(.5,0,.3,1) .3s both}
+.opening .card{animation:rise 1s cubic-bezier(.3,0,.2,1) 1.05s both}
+.opening .tap,.opening .bismillah{opacity:0;transition:opacity .3s}
+.opening #cover{animation:leave .6s ease 2.05s both}
+.opening #open{opacity:1}
+@keyframes unseal{to{opacity:0;transform:scale(1.25)}}
+@keyframes lift{from{transform:none;z-index:3}50%{z-index:3}51%{z-index:0}to{transform:rotateX(180deg);z-index:0}}
+@keyframes rise{to{transform:translateY(-58%)}}
+@keyframes leave{to{opacity:0}}
+
+/* Landing page: the house in front of a rising sun */
+.invite{background:var(--ink);color:#fbeee7;padding-top:clamp(44px,8svh,90px)}
+h1 i{color:var(--brass)}
+.house{width:min(1060px,100%);stroke:#4b2c22}
+.house .sun{fill:#f2c6a8;stroke:none}
+.house .ink{fill:#22363e;stroke:#22363e}
+.house .leafy{stroke:#35604d;stroke-width:3.4}
+.house .handle{stroke:#22363e}
+
+/* Date and venue */
+.event{text-align:center}
+.event h2{font-size:clamp(32px,7.4vw,92px);color:var(--ink)}
+.event h2 span{white-space:nowrap}
+.facts{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:clamp(36px,5vw,60px) auto 0;border-top:1px solid #cf9b86}
+.facts>div{padding:34px 24px 0;display:flex;flex-direction:column;align-items:center}
+.facts>div+div{border-left:1px solid #cf9b86}
+.facts h3{margin:0;font:400 21px/1.4 var(--text)}
+.facts .big{font:italic 700 clamp(34px,4.4vw,48px)/1.25 var(--name);color:var(--bronze);white-space:nowrap}
+.address{font-size:22px;line-height:1.4;margin-top:4px}
+.facts .btn{margin-top:22px}
+
+/* Countdown and closing */
+.count{background:#f2c6a8;color:var(--ink)}
+.count h2,#cd-zone{color:var(--ink)}
+.grid b{font-weight:700;font-style:italic}
+.grid div+div{border-color:rgba(53,21,42,.35)}
+.closing{background:var(--ink)}
+.sign{text-wrap:balance}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr}
+  .facts>div+div{border-left:0;border-top:1px solid #cf9b86;margin-top:36px}
+  .address span{display:block}
+  .address br{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .opening .seal,.opening .flap,.opening .card{animation:none}
+  .opening #cover{animation:leave .5s both}
+}

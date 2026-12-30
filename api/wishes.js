@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 const urlName = Object.keys(process.env).find((k) => /(KV_REST_API_URL|REDIS_REST_URL)$/.test(k) && process.env[k]);
 const URL_ = urlName && process.env[urlName];
 const TOKEN = urlName && process.env[urlName.replace(/URL$/, 'TOKEN')];
-const KEY = 'housewarming:wishes';
+// Each invitation keeps its own list of wishes
+const KEYS = { housewarming: 'housewarming:wishes', reception: 'reception:wishes' };
 const MAX_PER_HOUR = 5;
 
 async function redis(...command) {
@@ -23,6 +24,9 @@ const clean = (v) => (typeof v === 'string' ? v.trim() : '');
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (!URL_ || !TOKEN) return res.status(503).json({ error: 'Wishes are not connected yet.' });
+  const event = new URLSearchParams(String(req.url).split('?')[1]).get('event') || 'housewarming';
+  const KEY = Object.hasOwn(KEYS, event) ? KEYS[event] : null;
+  if (!KEY) return res.status(400).json({ error: 'Unknown event.' });
   try {
     if (req.method === 'GET') {
       const rows = await redis('LRANGE', KEY, 0, 199);

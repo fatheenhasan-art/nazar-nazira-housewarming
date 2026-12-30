@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const cfg = window.INVITE || {};
+  const wishesUrl = `/api/wishes?event=${cfg.event}`;
 
   // The doors open onto the invitation
   const root = document.documentElement;
@@ -11,14 +12,14 @@
     $('main').inert = false;
     $('names').focus({ preventScroll: true });
     house.classList.add('draw');
-    setTimeout(() => { $('cover').remove(); root.classList.remove('opening'); }, 2000);
+    setTimeout(() => { $('cover').remove(); root.classList.remove('opening'); }, cfg.openMs || 2000);
   }, { once: true });
 
   if (cfg.mapUrl) { $('directions').href = cfg.mapUrl; $('directions').hidden = false; }
 
   // Countdown, to 11:00 AM Indian time (UTC+5:30) wherever the guest is
-  const start = Date.parse('2026-12-31T11:00:00+05:30');
-  const dayEnd = Date.parse('2027-01-01T00:00:00+05:30');
+  const start = Date.parse(cfg.start);
+  const dayEnd = Date.parse(cfg.dayEnd);
   const pad = (n) => String(n).padStart(2, '0');
   let timer;
   function tick() {
@@ -75,7 +76,7 @@
     el.append(p, f);
     return el;
   };
-  fetch('/api/wishes').then((r) => (r.ok ? r.json() : Promise.reject())).then(({ wishes }) => {
+  fetch(wishesUrl).then((r) => (r.ok ? r.json() : Promise.reject())).then(({ wishes }) => {
     $('w-wall').append(...wishes.map(card));
     $('w-wall').hidden = !wishes.length;
     $('wishes').hidden = false;
@@ -94,7 +95,7 @@
     button.disabled = true;
     status.textContent = 'Sending…';
     try {
-      const r = await fetch('/api/wishes', {
+      const r = await fetch(wishesUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
