@@ -40,6 +40,7 @@ h1 i{color:var(--brass)}
 #cd-zone{text-wrap:balance}
 .event .rest{color:var(--bronze)}
 .event .where{border-left:1px solid #cf9b86;padding-left:clamp(48px,7vw,100px)}
+.event .where .time{font:italic 700 clamp(32px,3.6vw,46px)/1.2 var(--name);margin:0 0 14px;white-space:nowrap}
 .event .where h2{font-size:clamp(38px,4.4vw,56px);color:var(--bronze)}
 
 /* Countdown and closing */
