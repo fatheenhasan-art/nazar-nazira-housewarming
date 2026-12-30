@@ -10,4 +10,4 @@ Thursday, 31 December 2026, between 11 AM and 2 PM, B8 Nesla 2.0, Nila Nagar, Ma
 
 ## Second invitation: reception
 
-Saturday, 2 January 2027, between 11 AM and 2 PM, at `/reception`. The page is `public/reception/index.html`, its colours and front-door opening are in `public/css/reception.css`, and its wishes are kept in a separate list (`reception:wishes`).
+Saturday, 2 January 2027, between 11 AM and 2 PM, at `/reception`. The page is `public/reception/index.html`, its colours and front-door opening are in `public/css/reception.css`, the silver name plate uses Times New Roman (Tinos, SIL OFL or Apache licensed, where a phone lacks it), and its wishes are kept in a separate list (`reception:wishes`).
