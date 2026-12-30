@@ -32,7 +32,7 @@
       $('cd-title').textContent = over ? 'Thank you' : 'Welcome';
       $('cd-done').textContent = over
         ? 'It was a joy to have you with us.'
-        : 'Our doors are open. Please come in.';
+        : cfg.dayText || 'Our doors are open. Please come in.';
       if (over) clearInterval(timer);
       return;
     }

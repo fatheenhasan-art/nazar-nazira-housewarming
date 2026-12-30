@@ -2,12 +2,13 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Nizar and Nazeera//Housewarming//EN
 BEGIN:VEVENT
+SEQUENCE:1
 UID:reception-20270102@nizar-nazeera
 DTSTAMP:20261227T000000Z
-DTSTART:20270102T053000Z
-DTEND:20270102T083000Z
-SUMMARY:Reception - Jameela Hydrose\, Nizar\, Nazeera & Neilah
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Get-together - Jameela Hydrose\, Nizar\, Nazeera & Neilah
 LOCATION:B8 Nesla 2.0\, Nila Nagar\, Olavakode\, Palakkad
-DESCRIPTION:Join us between 11 AM & 2 PM.\nhttps://maps.app.goo.gl/ADRbkAG5LhqY6wgw9
+DESCRIPTION:https://maps.app.goo.gl/ADRbkAG5LhqY6wgw9
 END:VEVENT
 END:VCALENDAR
